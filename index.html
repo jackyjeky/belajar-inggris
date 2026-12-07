@@ -826,7 +826,9 @@ function clozePassageHTML(q){
     const v = (ses && ses.slots) ? ses.slots[i] : null;
     let cls = 'blank' + (v ? ' filled' : ' idle');
     if (ses && ses.revealed) cls += (v === q.blanks[i] ? ' good' : ' bad');
-    return '<button class="' + cls + '" data-slot="' + i + '"' + (ses && ses.revealed ? ' disabled' : '') + '>'
+    return '<button class="' + cls + '" data-slot="' + i + '"'
+         + ' aria-label="Rumpang ' + (i + 1) + ', ' + (v ? 'berisi ' + v : 'kosong') + '"'
+         + (ses && ses.revealed ? ' disabled' : '') + '>'
          + (v ? esc(v) : '&middot;&middot;&middot;') + '</button>';
   }).join('');
 }
@@ -976,7 +978,7 @@ function renderLesson(){
 
   if (q.type === 'mc' || q.type === 'listen' || q.type === 'gap' || q.type === 'comp'){
     body += '<div class="qkind">' + (q.type === 'listen' ? svg('speak') : q.type === 'gap' ? svg('key') : '') + '<span>' + q.label + '</span></div>';
-    if (q.passage) body += '<div class="passage">' + esc(q.passage) + '</div>';
+    if (q.passage) body += '<div class="passage" lang="en">' + esc(q.passage) + '</div>';
     if (q.type === 'gap') body += '<h1 class="qtext">' + esc(q.prompt) + '</h1>';
     else if (q.type === 'listen'){
       body += '<h1 class="qtext">Dengarkan, lalu pilih artinya.</h1>';
@@ -1042,8 +1044,8 @@ function renderLesson(){
     body += '<div class="qkind">' + svg('key') + '<span>' + q.label + '</span></div>';
     body += '<h1 class="qtext">Lengkapi bacaan ini.</h1>';
     body += '<p class="qsub">Ketuk kata di bawah untuk mengisi rumpang. Ketuk rumpang untuk mengembalikannya.</p>';
-    body += '<div class="passage" id="passage">' + clozePassageHTML(q) + '</div>';
-    body += '<div class="bank" id="bank">' + q.options.map(w => {
+    body += '<div class="passage" id="passage" lang="en">' + clozePassageHTML(q) + '</div>';
+    body += '<div class="bank" id="bank" role="group" aria-label="Kata yang tersedia">' + q.options.map(w => {
       const used = (ses.slots || []).indexOf(w) >= 0;
       return '<button class="word' + (used ? ' used' : '') + '" data-bank="' + esc(w) + '"'
            + (ses.revealed || used ? ' disabled' : '') + '>' + esc(w) + '</button>';
