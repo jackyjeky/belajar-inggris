@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12100c">
+<title>inggris. — latihan DET</title>
+<style>
+/* ============================================================
+   TOKENS
+   Satu aksen (marigold). Satu keluarga abu-abu (dingin).
+   Skala radius: aksi = pill, kartu = 14, input/opsi = 10.
+   ============================================================ */
+:root{
+  color-scheme: dark;
+  --bg:#12100c;
+  --surface:#1a1713;
+  --surface-2:#221d17;
+  --line:#322b22;
+  --line-strong:#4a3f31;
+  --text:#ede6d8;
+  --dim:#a99e8b;
+  --faint:#8d8474;
+
+  --accent:#e9a83f;
+  --accent-ink:#1a1206;
+  --accent-soft:rgba(233,168,63,.12);
+
+  --ok:#6fbf95;
+  --ok-soft:rgba(111,191,149,.12);
+  --bad:#d97a63;
+  --bad-soft:rgba(217,122,99,.12);
+
+  --r-sm:10px;
+  --r-md:14px;
+  --r-lg:18px;
+  --r-full:999px;
+
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px;
+
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI Variable Text","Segoe UI",Roboto,sans-serif;
+  font-size:16px;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overscroll-behavior-y:none;
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ============================================================
+   SHELL
+   ============================================================ */
+.app{
+  max-width:520px;margin:0 auto;min-height:100dvh;
+  display:flex;flex-direction:column;
+  padding:0 18px calc(28px + env(safe-area-inset-bottom));
+}
+.topbar{
+  display:flex;align-items:center;gap:var(--sp-4);
+  padding:calc(14px + env(safe-area-inset-top)) 0 12px;
+  position:sticky;top:0;z-index:20;
+  background:linear-gradient(var(--bg) 74%,transparent);
+}
+.wordmark{font-size:19px;font-weight:700;letter-spacing:-.5px;margin-right:auto}
+.wordmark i{color:var(--accent);font-style:normal}
+.stat{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--dim)}
+.stat svg{width:16px;height:16px;flex:0 0 auto}
+.stat.on{color:var(--accent)}
+
+/* Layar latihan mengambil alih seluruh layar: bar atas disembunyikan. */
+body.in-lesson .topbar{display:none}
+
+/* ============================================================
+   HOME
+   ============================================================ */
+.runway{
+  border:1px solid var(--line);border-radius:var(--r-md);
+  background:var(--surface);padding:18px 18px 16px;margin-bottom:var(--sp-3);
+}
+.runway .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:700}
+.runway .v{font-size:34px;font-weight:700;letter-spacing:-1.2px;line-height:1.1;margin:2px 0 2px}
+.runway .sub{font-size:13px;color:var(--dim)}
+.meter{height:10px;border-radius:var(--r-full);background:#0d0b08;border:1px solid var(--line-strong);
+       overflow:hidden;margin:14px 0 8px}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:var(--r-full);
+         width:0;transition:width .4s var(--ease-out)}
+.runway .cap{font-size:12px;color:var(--faint);display:flex;justify-content:space-between;gap:8px}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2);margin-bottom:var(--sp-5)}
+.tile{border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);padding:12px 14px}
+.tile .k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:700}
+.tile .v{font-size:20px;font-weight:700;letter-spacing:-.4px;margin-top:2px}
+.tile .v small{font-size:12px;font-weight:600;color:var(--dim);letter-spacing:0}
+.tile .m{height:6px;border-radius:var(--r-full);background:#0d0b08;border:1px solid var(--line-strong);margin-top:9px;overflow:hidden}
+.tile .m i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s var(--ease-out)}
+
+.unit{margin-bottom:var(--sp-5)}
+.unit-head{display:flex;align-items:baseline;gap:10px;
+           border-bottom:1px solid var(--line);padding:0 2px 7px;margin-bottom:10px}
+.unit-head h2{font-size:15px;font-weight:700;letter-spacing:-.2px;margin:0}
+.unit-head span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
+                font-weight:700;margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.unit-note{font-size:12.5px;color:var(--faint);margin:0 2px 10px;max-width:42ch}
+
+.lesson{
+  width:100%;display:flex;align-items:center;gap:12px;text-align:left;
+  border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);
+  padding:13px 13px 13px 12px;margin-bottom:8px;
+  transition:border-color .15s ease, background-color .15s ease, transform .12s var(--ease-out);
+}
+@media (hover:hover) and (pointer:fine){
+  .lesson:not(:disabled):hover{border-color:var(--line-strong);background:var(--surface-2)}
+}
+.lesson:not(:disabled):active{transform:scale(.985)}
+.lesson .idx{
+  flex:0 0 24px;font-size:12px;font-weight:700;letter-spacing:.02em;
+  color:var(--faint);font-variant-numeric:tabular-nums;padding-top:1px;
+}
+.lesson .txt{flex:1;min-width:0}
+.lesson .txt b{display:block;font-size:14.5px;font-weight:650;letter-spacing:-.1px;
+               white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lesson .txt small{display:block;font-size:12px;color:var(--faint);margin-top:1px}
+.lesson .chev{color:var(--faint);display:flex}
+.lesson .chev svg{width:14px;height:14px}
+.lesson .chev.locked{color:var(--faint)}
+
+.lesson[data-state="current"]{border-color:rgba(233,168,63,.45);background:var(--accent-soft)}
+.lesson[data-state="current"] .idx{color:var(--accent)}
+.lesson[data-state="current"] .chev{color:var(--accent)}
+.lesson[data-state="done"] .idx{color:var(--ok)}
+.lesson[data-state="done"] .chev{color:var(--ok)}
+.lesson:disabled{opacity:.42}
+.lesson:disabled .txt b{color:var(--dim)}
+
+.settings{border-top:1px solid var(--line);margin-top:var(--sp-2);padding-top:var(--sp-4)}
+.settings summary{font-size:13px;color:var(--dim);cursor:pointer;list-style:none;display:flex;
+                  align-items:center;gap:6px;padding:4px 0}
+.settings summary::-webkit-details-marker{display:none}
+.settings summary svg{width:14px;height:14px;transition:transform .18s var(--ease-out)}
+.settings[open] summary svg{transform:rotate(90deg)}
+.settings .body{padding:12px 0 4px;font-size:13px;color:var(--dim)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0}
+.row + .row{border-top:1px solid var(--line)}
+.row label{font-size:13px;color:var(--text)}
+select{background:var(--surface-2);color:var(--text);border:1px solid var(--line);
+       border-radius:var(--r-sm);padding:6px 8px;font:inherit;font-size:13px}
+.ghost{border:1px solid var(--line);border-radius:var(--r-full);padding:7px 14px;
+       font-size:13px;font-weight:600;color:var(--dim);transition:border-color .15s ease,color .15s ease}
+.ghost:hover{border-color:var(--bad);color:var(--bad)}
+.hint{font-size:12px;color:var(--faint);padding:10px 0 0;line-height:1.5}
+
+/* ============================================================
+   LESSON
+   ============================================================ */
+.lessonbar{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 0 10px}
+.lessonbar .x{width:32px;height:32px;display:grid;place-items:center;border-radius:var(--r-sm);color:var(--dim)}
+.lessonbar .x:hover{background:var(--surface-2);color:var(--text)}
+.lessonbar .x svg{width:16px;height:16px}
+.pbar{flex:1;height:10px;border-radius:var(--r-full);background:#0d0b08;border:1px solid var(--line-strong);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--accent);border-radius:var(--r-full);
+        transition:width .35s var(--ease-out)}
+.hearts{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--dim)}
+.hearts svg{width:15px;height:15px;color:var(--bad)}
+
+.qwrap{flex:1;display:flex;flex-direction:column;justify-content:flex-start;
+       padding:clamp(20px,7vh,64px) 0 var(--sp-7);min-height:0}
+.qkind{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+       margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.qkind svg{width:13px;height:13px;color:var(--accent)}
+.qtext{font-size:24px;font-weight:650;letter-spacing:-.5px;line-height:1.25;margin:0 0 6px;
+        text-wrap:balance;overflow-wrap:anywhere}
+.qtext.en{font-size:30px;letter-spacing:-.6px}
+.qsub{font-size:14px;color:var(--dim);margin:0 0 var(--sp-5)}
+.qsub b{color:var(--text);font-weight:600}
+
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{
+  width:100%;text-align:left;border:1px solid var(--line);border-radius:var(--r-sm);
+  background:var(--surface);padding:13px 14px;font-size:15px;
+  display:flex;align-items:center;gap:11px;
+  transition:border-color .15s ease,background-color .15s ease,transform .12s var(--ease-out);
+}
+@media (hover:hover) and (pointer:fine){ .opt:hover:not(:disabled){border-color:var(--line-strong);background:var(--surface-2)} }
+.opt:active:not(:disabled){transform:scale(.99)}
+.opt .k{font-size:11px;font-weight:700;color:var(--faint);border:1px solid var(--line);
+        border-radius:6px;min-width:22px;height:22px;display:grid;place-items:center;flex:0 0 auto}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .k{border-color:var(--accent);color:var(--accent)}
+.opt.good{border-color:var(--ok);background:var(--ok-soft)}
+.opt.good .k{border-color:var(--ok);color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.bad .k{border-color:var(--bad);color:var(--bad)}
+
+.answerbox{margin-top:var(--sp-4)}
+.answerbox input{
+  width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);
+  padding:14px;font:inherit;font-size:17px;color:var(--text);
+}
+.answerbox input:focus{outline:none;border-color:var(--accent);background:var(--surface-2)}
+.answerbox input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.playrow{display:flex;align-items:center;gap:10px;margin-top:var(--sp-4)}
+.play{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:var(--r-full);
+      padding:9px 15px;font-size:13.5px;font-weight:600;color:var(--text);white-space:nowrap;flex:0 0 auto;
+      transition:border-color .15s ease,background-color .15s ease}
+.play:hover{border-color:var(--accent);background:var(--accent-soft)}
+.play svg{width:15px;height:15px;color:var(--accent)}
+.playnote{font-size:12px;color:var(--faint)}
+
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.word{
+  border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);
+  padding:15px 6px;font-size:14px;text-align:center;overflow-wrap:anywhere;
+  transition:border-color .15s ease,background-color .15s ease;
+}
+.word.sel{border-color:var(--accent);background:var(--accent-soft)}
+.word.good{border-color:var(--ok);background:var(--ok-soft)}
+.word.bad{border-color:var(--bad);background:var(--bad-soft)}
+
+/* Interactive reading */
+.passage{
+  font-size:15.5px;line-height:1.95;color:var(--text);
+  border-left:2px solid var(--line-strong);padding:2px 0 2px 14px;margin:0 0 var(--sp-2);
+}
+.blank{
+  display:inline-flex;align-items:baseline;justify-content:center;
+  min-width:7ch;margin:0 2px;padding:1px 6px;
+  border-bottom:1px solid var(--line-strong);border-radius:4px;
+  font:inherit;font-size:14.5px;color:var(--dim);
+  transition:color .15s ease,border-color .15s ease,background-color .15s ease;
+}
+.blank.idle{color:var(--faint);letter-spacing:.14em}
+.blank.filled{color:var(--accent);border-bottom-color:var(--accent);background:var(--accent-soft)}
+.blank.good{color:var(--ok);border-bottom-color:var(--ok);background:var(--ok-soft)}
+.blank.bad{color:var(--bad);border-bottom-color:var(--bad);background:var(--bad-soft);text-decoration:line-through}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--sp-5)}
+.bank .word{padding:10px 15px;border-radius:var(--r-full);font-size:14px}
+.bank .word.used{opacity:.3}
+.bank .word:disabled{cursor:default}
+
+.footbar{
+  position:sticky;bottom:0;background:var(--bg);
+  padding:12px 0 calc(14px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);
+}
+.fb{overflow:hidden;max-height:0;opacity:0;
+    transition:max-height .22s var(--ease-out),opacity .18s ease,margin .22s var(--ease-out)}
+.fb.show{max-height:150px;opacity:1;margin-bottom:10px}
+.fb .inner{border-radius:var(--r-sm);padding:12px 14px;font-size:13.5px;
+           border:1px solid var(--line);background:var(--surface)}
+.fb.ok .inner{border-color:rgba(79,178,134,.35);background:var(--ok-soft);color:#bfe8d4}
+.fb.no .inner{border-color:rgba(217,105,90,.35);background:var(--bad-soft);color:#f0c3bc}
+.fb .t{font-weight:700;margin-bottom:2px}
+.fb .a{color:var(--text)}
+.fb .a b{color:var(--text);font-weight:650}
+.need{font-size:12px;color:var(--faint);margin:14px 0 0}
+
+.btn{
+  width:100%;border-radius:var(--r-full);padding:15px;font-size:15px;font-weight:700;
+  letter-spacing:-.1px;background:var(--accent);color:var(--accent-ink);
+  transition:transform .12s var(--ease-out),opacity .15s ease,background-color .15s ease;
+}
+.btn:active:not(:disabled){transform:scale(.985)}
+.btn:disabled{background:var(--surface-2);color:var(--faint);border:1px solid var(--line);opacity:1}
+.btn.quiet{background:var(--surface-2);color:var(--text);border:1px solid var(--line)}
+.btn.quiet:hover{border-color:var(--line-strong)}
+
+/* ============================================================
+   RESULT
+   ============================================================ */
+.result{flex:1;display:flex;flex-direction:column;justify-content:flex-start;
+        padding:clamp(24px,10vh,96px) 0 var(--sp-6)}
+.rkicker{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.result h2{font-size:27px;font-weight:700;letter-spacing:-.7px;margin:6px 0 18px;text-wrap:balance}
+.bignum{font-size:64px;font-weight:750;letter-spacing:-3px;line-height:1;font-variant-numeric:tabular-nums}
+.bignum small{font-size:22px;font-weight:650;letter-spacing:-.5px;color:var(--dim);margin-left:2px}
+.rmeta{display:flex;gap:var(--sp-5);margin-top:6px;font-size:13px;color:var(--dim)}
+.rmeta b{color:var(--text);font-weight:650}
+.rlist{margin:var(--sp-5) 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.rlist li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.rlist .w{color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rlist .a{color:var(--dim);text-align:right;flex:0 0 auto}
+.ractions{margin-top:var(--sp-5);display:flex;flex-direction:column;gap:9px}
+
+.empty{border:1px dashed var(--line-strong);border-radius:var(--r-md);padding:22px 18px;
+       text-align:center;color:var(--dim);font-size:13.5px;line-height:1.55}
+.empty b{color:var(--text);display:block;margin-bottom:4px;font-size:14.5px}
+
+.fade-in{animation:fade .28s var(--ease-out) both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+
+@media (prefers-reduced-motion:reduce){
+  .fade-in{animation:none}
+  .meter i,.tile .m i,.pbar i{transition:none}
+  .fb{transition:none}
+  .lesson,.opt,.btn,.play,.word{transition:none}
+  .lesson:not(:disabled):active,.opt:active:not(:disabled),.btn:active:not(:disabled){transform:none}
+  .blank{transition:none}
+}
+@media (min-width:560px){
+  .app{padding:0 22px calc(32px + env(safe-area-inset-bottom))}
+  .qtext{font-size:26px}
+  .qtext.en{font-size:34px}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="wordmark">inggris<i>.</i></div>
+    <div class="stat num" id="statStreak" title="Runtutan hari"></div>
+    <div class="stat num" id="statXp" title="Total XP"></div>
+  </header>
+  <main id="screen" style="flex:1;display:flex;flex-direction:column"></main>
+</div>
+
+<script>
+/* ============================================================
+   DATA
+   Tiap butir: [kata Inggris, arti, contoh kalimat]
+   Contoh kalimat selalu memuat bentuk dasar katanya — dipakai
+   untuk soal rumpang dan dikte, jadi tidak boleh mengarang.
+   ============================================================ */
+const UNITS = [
+  {
+    id:'u1', name:'Fondasi harian', note:'Kata yang muncul di hampir setiap bagian DET.',
+    lessons:[
+      { id:'u1l1', name:'Kata kerja harian', items:[
+        ['already','sudah','I have already sent the email.'],
+        ['borrow','meminjam','Can I borrow your notes?'],
+        ['finish','menyelesaikan','Please finish the assignment tonight.'],
+        ['choose','memilih','You can choose any topic.'],
+        ['improve','meningkatkan','Daily reading will improve your score.'],
+        ['avoid','menghindari','Avoid translating every single word.'],
+        ['prepare','mempersiapkan','We prepare the slides together.']
+      ]},
+      { id:'u1l2', name:'Benda di kampus', items:[
+        ['assignment','tugas','The assignment is due on Friday.'],
+        ['lecture','kuliah','The lecture starts at eight.'],
+        ['schedule','jadwal','My schedule is full this week.'],
+        ['library','perpustakaan','I study in the library every evening.'],
+        ['deadline','tenggat','The deadline is next Monday.'],
+        ['research','penelitian','Her research focuses on language learning.'],
+        ['feedback','masukan','The teacher gives useful feedback.']
+      ]},
+      { id:'u1l3', name:'Kata penghubung', items:[
+        ['however','namun','However, the result was different.'],
+        ['therefore','oleh karena itu','Therefore, we change the plan.'],
+        ['although','meskipun','Although it rains, we continue.'],
+        ['unless','kecuali jika','You cannot pass unless you practise.'],
+        ['moreover','selain itu','Moreover, the data support the claim.'],
+        ['whereas','sedangkan','He prefers reading, whereas she prefers listening.'],
+        ['despite','meskipun','Despite the noise, he keeps studying.']
+      ]},
+      { id:'u1l4', name:'Waktu dan angka', items:[
+        ['eventually','akhirnya','He eventually passes the test.'],
+        ['rarely','jarang','She rarely misses a class.'],
+        ['immediately','segera','Submit it immediately after the exam.'],
+        ['frequently','sering','He frequently practises speaking.'],
+        ['approximately','sekitar','The test takes approximately an hour.'],
+        ['average','rata-rata','Her average score is above ninety.'],
+        ['increase','meningkat','Scores increase with regular practice.']
+      ]}
+    ]
+  },
+  {
+    id:'u2', name:'Kampus dan akademik', note:'Bahasa yang dipakai di reading passage DET.',
+    lessons:[
+      { id:'u2l1', name:'Kata kerja akademik', items:[
+        ['analyze','menganalisis','We analyze the survey results.'],
+        ['evaluate','mengevaluasi','The committee evaluates every proposal.'],
+        ['demonstrate','menunjukkan','The study demonstrates a clear pattern.'],
+        ['summarize','merangkum','Please summarize the article.'],
+        ['cite','mengutip','Always cite the original source.'],
+        ['compare','membandingkan','Compare the two approaches.'],
+        ['conclude','menyimpulkan','The author concludes that practice matters.']
+      ]},
+      { id:'u2l2', name:'Kata benda akademik', items:[
+        ['evidence','bukti','There is little evidence for that claim.'],
+        ['hypothesis','hipotesis','The hypothesis was rejected.'],
+        ['method','metode','Their method is simple but effective.'],
+        ['sample','sampel','The sample includes two hundred students.'],
+        ['finding','temuan','The main finding surprises the team.'],
+        ['source','sumber','Use a reliable source.'],
+        ['approach','pendekatan','This approach saves time.']
+      ]},
+      { id:'u2l3', name:'Menjelaskan data', items:[
+        ['significant','signifikan','There was a significant increase.'],
+        ['gradually','secara bertahap','The number rises gradually.'],
+        ['sharp','tajam','The graph shows a sharp decline.'],
+        ['steady','stabil','Demand remains steady.'],
+        ['fluctuate','berfluktuasi','Prices fluctuate every month.'],
+        ['double','dua kali lipat','The figure can double in a year.'],
+        ['slightly','sedikit','The result is slightly higher.']
+      ]},
+      { id:'u2l4', name:'Opini dan diskusi', items:[
+        ['argue','berpendapat','Some researchers argue that sleep affects memory.'],
+        ['agree','setuju','I agree with the second point.'],
+        ['concern','kekhawatiran','Privacy is a growing concern.'],
+        ['benefit','manfaat','The main benefit is flexibility.'],
+        ['drawback','kekurangan','The only drawback is the cost.'],
+        ['perspective','sudut pandang','Try another perspective.'],
+        ['claim','klaim','The claim needs stronger evidence.']
+      ]}
+    ]
+  },
+  {
+    id:'u3', name:'Teknologi dan karier', note:'Bidangmu sendiri — tapi dalam bahasa Inggris.',
+    lessons:[
+      { id:'u3l1', name:'Istilah komputasi', items:[
+        ['network','jaringan','The network went down for an hour.'],
+        ['database','basis data','The data is stored in a database.'],
+        ['device','perangkat','This device supports two networks.'],
+        ['update','pembaruan','Install the latest update.'],
+        ['secure','aman','Make sure the connection is secure.'],
+        ['automatic','otomatis','The system runs an automatic backup.'],
+        ['implement','menerapkan','We implement the feature this week.']
+      ]},
+      { id:'u3l2', name:'Kerja dan karier', items:[
+        ['apply','melamar','I apply for the internship today.'],
+        ['interview','wawancara','The interview lasts forty minutes.'],
+        ['requirement','persyaratan','Check the requirement list first.'],
+        ['experience','pengalaman','He has two years of experience.'],
+        ['reliable','dapat diandalkan','She is a reliable teammate.'],
+        ['salary','gaji','The salary is paid monthly.'],
+        ['opportunity','kesempatan','This is a rare opportunity.']
+      ]}
+    ]
+  },
+  {
+    id:'u4', name:'Klinik DET', note:'Format soal yang benar-benar muncul di tes.',
+    lessons:[
+      { id:'u4l1', name:'Dengar lalu tulis', focus:'dictation', items:[
+        ['deadline','tenggat','The deadline for the application is next Monday.'],
+        ['research','penelitian','Her research focuses on how students learn languages.'],
+        ['evidence','bukti','There is little evidence to support that claim.'],
+        ['increase','meningkat','Scores increase when students practise every day.'],
+        ['benefit','manfaat','The main benefit of the program is flexibility.'],
+        ['prepare','mempersiapkan','We prepare the presentation together.']
+      ]},
+      { id:'u4l2', name:'Baca lalu pilih', focus:'readselect', items:[
+        ['analyze','menganalisis','Researchers analyze the data carefully.'],
+        ['significant','signifikan','The difference is statistically significant.'],
+        ['approach','pendekatan','This approach is cheaper and faster.'],
+        ['evaluate','mengevaluasi','The team evaluates every option.'],
+        ['conclude','menyimpulkan','The authors conclude that practice matters.'],
+        ['sample','sampel','The sample includes two hundred students.']
+      ]}
+    ]
+  },
+  {
+    id:'u5', name:'Bacaan interaktif', note:'Isi rumpang di dalam bacaan, lalu jawab pertanyaannya — format Interactive Reading DET.',
+    lessons:[
+      { id:'u5l1', name:'Bacaan: tidur dan ingatan', focus:'reading',
+        read:{
+          text:'Sleep is not wasted time. During the night the brain replays what you studied earlier and moves it into long-term [[0]]. Students who sleep seven or eight hours before an exam usually [[1]] more than those who stay awake all night. Forgetting is therefore not always a sign of a weak memory; it is often the result of studying in one long session instead of spreading the same hours across several days.',
+          options:['remember','storage','prevent','belong'],
+          blanks:['storage','remember'],
+          ask:{
+            q:'What is the main idea of the passage?',
+            options:[
+              'Sleep helps the brain keep what you have studied.',
+              'Studying all night is the best way to pass an exam.',
+              'Forgetting always means your memory is weak.',
+              'One long study session works better than several short ones.'
+            ],
+            a:'Sleep helps the brain keep what you have studied.'
+          }
+        },
+        items:[
+          ['memory','ingatan','Sleep strengthens memory.'],
+          ['storage','penyimpanan','The brain moves facts into long-term storage.'],
+          ['session','sesi','One long session is less effective.'],
+          ['pattern','pola','The pattern repeats every week.'],
+          ['recall','mengingat kembali','Can you recall the main idea?'],
+          ['awake','terjaga','He stayed awake all night.']
+        ]},
+      { id:'u5l2', name:'Bacaan: bus dan kota', focus:'reading',
+        read:{
+          text:'A city that adds a bus lane is often accused of making traffic worse, yet the evidence usually points the other way. Buses move faster, drivers notice, and some of them leave the car at home. Across thirty cities, each new express line removed roughly four hundred car trips a day, and the total number of vehicles on the road slowly [[0]]. None of this happens by itself. The effect [[1]] on timetables that passengers can trust, because a bus that arrives late twice in a row sends people back to their cars.',
+          options:['fell','depends','stood','arrives'],
+          blanks:['fell','depends'],
+          ask:{
+            q:'What does the passage say about new bus lanes?',
+            options:[
+              'They can reduce the number of cars on the road.',
+              'They always make traffic worse for drivers.',
+              'They only work if the city buys more cars.',
+              'They remove the need for timetables.'
+            ],
+            a:'They can reduce the number of cars on the road.'
+          }
+        },
+        items:[
+          ['traffic','lalu lintas','Traffic is worse in the morning.'],
+          ['vehicle','kendaraan','Every vehicle needs a permit.'],
+          ['passenger','penumpang','Each passenger buys a ticket.'],
+          ['timetable','jadwal keberangkatan','Check the timetable before you leave.'],
+          ['reliable','dapat diandalkan','The service is reliable during rush hour.'],
+          ['lane','lajur','The bus lane is empty today.']
+        ]},
+      { id:'u5l3', name:'Bacaan: kerja jarak jauh', focus:'reading',
+        read:{
+          text:'Remote work was once a privilege offered to a few employees. After 2020 it became ordinary, and companies learned that the hardest part is not the technology: a laptop and a video call cost very little. What costs more is trust. Managers who cannot see their team have to judge results instead of hours, and that [[0]] a different set of habits — clear written updates, short meetings with an agenda, and a shared record of decisions. Teams that [[1]] these habits report less exhaustion and fewer missed deadlines, even when they never meet in person.',
+          options:['requires','adopt','refuses','ignores'],
+          blanks:['requires','adopt'],
+          ask:{
+            q:'According to the passage, what is the hardest part of remote work?',
+            options:[
+              'Learning to trust people you cannot watch.',
+              'Paying for laptops and video calls.',
+              'Holding longer meetings every morning.',
+              'Finding employees who live far from the office.'
+            ],
+            a:'Learning to trust people you cannot watch.'
+          }
+        },
+        items:[
+          ['remote','jarak jauh','Remote work saves commuting time.'],
+          ['employee','karyawan','Every employee receives a laptop.'],
+          ['trust','kepercayaan','Trust matters more than control.'],
+          ['agenda','agenda rapat','Send the agenda before the meeting.'],
+          ['habit','kebiasaan','Reading daily is a good habit.'],
+          ['decision','keputusan','The team explains every decision.']
+        ]},
+      { id:'u5l4', name:'Bacaan: panel surya', focus:'reading',
+        read:{
+          text:'Solar panels work best where the sun is strong, but they are not useless in cloudy places. A panel in a grey northern city may produce only a third of what the same panel produces in a desert, and still be worth installing, because it generates power exactly when offices and shops need it most. The real obstacle is storage. Electricity must be used the moment it is produced unless it is kept in a battery, and batteries remain expensive. Until their price [[0]], the grid itself has to [[1]] the difference between sunny afternoons and dark evenings.',
+          options:['drops','cover','rises','avoid'],
+          blanks:['drops','cover'],
+          ask:{
+            q:'Which statement would the author most likely agree with?',
+            options:[
+              'Solar power helps in cloudy cities, but storing it is still costly.',
+              'Solar panels only make sense in deserts.',
+              'Batteries have become cheaper than grid electricity.',
+              'Cloudy cities should stop installing solar panels.'
+            ],
+            a:'Solar power helps in cloudy cities, but storing it is still costly.'
+          }
+        },
+        items:[
+          ['solar','surya','Solar power is cheaper than before.'],
+          ['panel','panel','Each panel needs direct light.'],
+          ['battery','baterai','A battery stores energy for the night.'],
+          ['grid','jaringan listrik','The grid supplies the whole city.'],
+          ['generate','menghasilkan','The plant can generate enough power.'],
+          ['expensive','mahal','Batteries are still expensive.']
+        ]}
+    ]
+  }
+];
+
+/* Kata palsu untuk latihan "baca lalu pilih" — sengaja tidak ada
+   di kamus mana pun, supaya tidak ada jawaban benar yang salah. */
+const NONWORDS = ['blorvid','trellix','quander','plimsy','dranish','flounty','morvane','squindle',
+                  'prantic','vellish','brontle','churven','glimber','nartful','plundit','scravel',
+                  'thrindle','vorlish','yumber','clasket','drivven','frumple','jantle','krestle'];
+
+const LESSONS = UNITS.flatMap(u => u.lessons.map(l => Object.assign({ unit:u.id, unitName:u.name }, l)));
+const ALL = LESSONS.flatMap(l => l.items);
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const STORE = 'inggris_v1';
+const todayKey = () => {
+  const n = new Date();
+  return n.getFullYear() + '-' + String(n.getMonth()+1).padStart(2,'0') + '-' + String(n.getDate()).padStart(2,'0');
+};
+const DEFAULT = { xp:0, streak:0, last:null, day:null, dayXp:0, done:{}, rate:0.9 };
+let S;
+try { S = Object.assign({}, DEFAULT, JSON.parse(localStorage.getItem(STORE) || '{}')); }
+catch(e){ S = Object.assign({}, DEFAULT); }
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch(e){} };
+
+/* XP harian direset saat hari berganti */
+function syncDay(){
+  const t = todayKey();
+  if (S.day !== t){ S.day = t; S.dayXp = 0; }
+}
+syncDay();
+
+/* ============================================================
+   UTIL
+   ============================================================ */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const norm = (s) => String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]/g,'')
+                         .replace(/\s+/g,' ').trim();
+
+function shuffle(a){
+  const x = a.slice();
+  for (let i = x.length-1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [x[i], x[j]] = [x[j], x[i]];
+  }
+  return x;
+}
+
+function lev(a, b){
+  const m = a.length, n = b.length;
+  if (!m) return n; if (!n) return m;
+  let prev = Array.from({length:n+1}, (_,i) => i), cur = new Array(n+1);
+  for (let i = 1; i <= m; i++){
+    cur[0] = i;
+    for (let j = 1; j <= n; j++){
+      cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    }
+    const t = prev; prev = cur; cur = t;
+  }
+  return prev[n];
+}
+
+function closeEnough(user, target){
+  const u = norm(user), t = norm(target);
+  if (!u) return false;
+  if (u === t) return true;
+  const a = u.split(' '), b = t.split(' ');
+  if (a.length !== b.length) return false;
+  return a.every((w, i) => {
+    if (w === b[i]) return true;
+    return b[i].length >= 5 && lev(w, b[i]) <= 1;
+  });
+}
+
+const ICON = {
+  flame:'<path d="M8 14s-3-2.2-3-5a3 3 0 0 1 6 0c0 1-.5 2-1 2.5C10 9 11 6 13 4c1 2 2 4 2 6a5 5 0 0 1-10 4" />',
+  heart:'<path d="M8 13.5S2.5 10.4 2.5 6.8A2.9 2.9 0 0 1 8 5.4a2.9 2.9 0 0 1 5.5 1.4c0 3.6-5.5 6.7-5.5 6.7Z" />',
+  bolt:'<path d="M9 2 3 9h4l-1 5 6-7H8l1-5Z" />',
+  check:'<path d="m3 8 3 3 7-7" />',
+  chev:'<path d="m6 3 5 5-5 5" />',
+  lock:'<rect x="4" y="7" width="8" height="6" rx="1.5"/><path d="M6 7V5a2 2 0 0 1 4 0v2"/>',
+  x:'<path d="M4 4l8 8M12 4l-8 8" />',
+  speak:'<path d="M3 6h3l4-3v10L6 10H3V6Z"/><path d="M12 5.5a4 4 0 0 1 0 5"/><path d="M14 3.5a6.5 6.5 0 0 1 0 9"/>',
+  key:'<rect x="2" y="6" width="12" height="5" rx="1.5"/><path d="M4 11v3M8 11v2"/>',
+  refresh:'<path d="M3 8a5 5 0 0 1 8.5-3.5L13 6"/><path d="M13 2v4H9"/><path d="M13 8a5 5 0 0 1-8.5 3.5L3 10"/><path d="M3 14v-4h4"/>',
+  sliders:'<path d="M3 5h10M3 11h10"/><circle cx="6" cy="5" r="1.6"/><circle cx="10" cy="11" r="1.6"/>'
+};
+const svg = (name, w) => '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" '
+  + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[name] + '</svg>';
+
+/* ============================================================
+   SPEECH
+   ============================================================ */
+let ttsOK = ('speechSynthesis' in window) && typeof SpeechSynthesisUtterance === 'function';
+
+function speak(text){
+  if (!ttsOK) return false;
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = S.rate || 0.9;
+    u.pitch = 1;
+    const v = window.speechSynthesis.getVoices().filter(x => /en[-_](US|GB)/i.test(x.lang));
+    if (v.length) u.voice = v[0];
+    window.speechSynthesis.speak(u);
+    return true;
+  } catch(e){ return false; }
+}
+if (ttsOK && window.speechSynthesis.onvoiceschanged !== undefined){
+  window.speechSynthesis.onvoiceschanged = () => {};
+}
+
+/* ============================================================
+   PROGRESS HELPERS
+   ============================================================ */
+const totalLessons = LESSONS.length;
+const doneCount = () => LESSONS.filter(l => S.done[l.id]).length;
+
+function isUnlocked(lesson){
+  const idx = LESSONS.findIndex(l => l.id === lesson.id);
+  if (idx <= 0) return true;
+  return !!S.done[LESSONS[idx-1].id];
+}
+function isCurrent(lesson){
+  if (S.done[lesson.id]) return false;
+  if (!isUnlocked(lesson)) return false;
+  const next = LESSONS.find(l => !S.done[l.id] && isUnlocked(l));
+  return !!next && next.id === lesson.id;
+}
+
+/* ============================================================
+   EXERCISE BUILDER
+   ============================================================ */
+function pickOptions(correct, pool, n){
+  const out = [correct];
+  const cand = shuffle(pool.filter(x => x !== correct));
+  for (const c of cand){ if (out.length >= n) break; out.push(c); }
+  return shuffle(out);
+}
+
+const meaningOf = (item) => item[1];
+const wordOf = (item) => item[0];
+
+function blankSentence(item){
+  const w = item[0], s = item[2];
+  const re = new RegExp('\\b' + w + '\\b', 'i');
+  if (!re.test(s)) return null;
+  return s.replace(re, '_____');
+}
+
+function makeExercises(lesson){
+  const focus = lesson.focus || 'mixed';
+  if (focus === 'reading') return makeReading(lesson);
+
+  const items = shuffle(lesson.items);
+  const allMeanings = lesson.items.map(meaningOf);
+  const allWords = lesson.items.map(wordOf);
+  const q = [];
+
+  items.forEach((it, i) => {
+    const kind = focus === 'dictation' ? (i % 2 === 0 ? 'dictation' : 'listen')
+               : focus === 'readselect' ? 'mc'
+               : ['mc','rev','type','listen'][i % 4];
+
+    if (kind === 'mc'){
+      q.push({ type:'mc', label:'Pilih arti', prompt:wordOf(it), sub:'Kata ini artinya…',
+               options:pickOptions(meaningOf(it), allMeanings, 4), answer:meaningOf(it), item:it });
+    } else if (kind === 'rev'){
+      q.push({ type:'mc', label:'Pilih kata', prompt:meaningOf(it), sub:'Dalam bahasa Inggris…',
+               options:pickOptions(wordOf(it), allWords, 4), answer:wordOf(it), item:it, en:true });
+    } else if (kind === 'type'){
+      q.push({ type:'type', label:'Tulis dalam bahasa Inggris', prompt:meaningOf(it),
+               answer:wordOf(it), item:it });
+    } else if (kind === 'listen'){
+      q.push({ type:'listen', label:'Dengar', prompt:wordOf(it), answer:meaningOf(it),
+               options:pickOptions(meaningOf(it), allMeanings, 4), item:it });
+    } else if (kind === 'dictation'){
+      q.push({ type:'dictation', label:'Tulis yang kamu dengar', prompt:it[2], answer:it[2], item:it });
+    }
+  });
+
+  if (focus === 'readselect'){
+    q.unshift(makeReadSelect(lesson.items));
+    q.splice(6);
+  } else {
+    // satu soal rumpang + satu dikte supaya tiap pelajaran menyentuh konteks
+    const withGap = items.filter(it => blankSentence(it));
+    if (withGap.length){
+      const it = withGap[0];
+      q.push({ type:'gap', label:'Lengkapi kalimat', prompt:blankSentence(it),
+               options:pickOptions(wordOf(it), allWords, 4), answer:wordOf(it), item:it });
+    }
+    if (focus !== 'dictation'){
+      const it = items[items.length-1];
+      q.push({ type:'dictation', label:'Tulis yang kamu dengar', prompt:it[2], answer:it[2], item:it });
+    }
+  }
+  return shuffle(q).slice(0, 10);
+}
+
+function makeReadSelect(items){
+  const real = shuffle(items).slice(0, 5).map(x => x[0]);
+  const fake = shuffle(NONWORDS).slice(0, 4);
+  const words = shuffle(real.map(w => ({ w, real:true })).concat(fake.map(w => ({ w, real:false }))));
+  return { type:'readselect', label:'Baca lalu pilih', prompt:'Pilih semua kata yang benar-benar ada dalam bahasa Inggris.',
+           words, answer: real.slice().sort().join('|') };
+}
+
+/* Interactive Reading DET: isi rumpang lebih dulu, baru pertanyaan
+   pemahaman tentang bacaan yang sudah lengkap. */
+function makeReading(lesson){
+  const items = shuffle(lesson.items).slice(0, 6);
+  const allMeanings = items.map(meaningOf);
+  const allWords = items.map(wordOf);
+  const q = [];
+
+  items.forEach((it, i) => {
+    const kind = ['mc','rev','type'][i % 3];
+    if (kind === 'mc'){
+      q.push({ type:'mc', label:'Pilih arti', prompt:wordOf(it), sub:'Kata ini artinya…',
+               options:pickOptions(meaningOf(it), allMeanings, 4), answer:meaningOf(it), item:it });
+    } else if (kind === 'rev'){
+      q.push({ type:'mc', label:'Pilih kata', prompt:meaningOf(it), sub:'Dalam bahasa Inggris…',
+               options:pickOptions(wordOf(it), allWords, 4), answer:wordOf(it), item:it, en:true });
+    } else {
+      q.push({ type:'type', label:'Tulis dalam bahasa Inggris', prompt:meaningOf(it),
+               answer:wordOf(it), item:it });
+    }
+  });
+
+  const withGap = items.filter(it => blankSentence(it));
+  if (withGap.length){
+    const it = withGap[0];
+    q.push({ type:'gap', label:'Lengkapi kalimat', prompt:blankSentence(it),
+             options:pickOptions(wordOf(it), allWords, 4), answer:wordOf(it), item:it });
+  }
+
+  const r = lesson.read;
+  q.push({ type:'cloze', label:'Bacaan interaktif', passage:r.text,
+           options:shuffle(r.options.slice()), blanks:r.blanks.slice(),
+           answer:r.blanks.join('|'), item:[r.blanks.join(' / '), 'kata untuk bacaan'] });
+  q.push({ type:'comp', label:'Pemahaman bacaan', en:true, passage:fillPassage(r),
+           prompt:r.ask.q, sub:'Jawab berdasarkan bacaan di atas.',
+           options:shuffle(r.ask.options.slice()), answer:r.ask.a, item:[r.ask.a, 'pertanyaan bacaan'] });
+
+  const last = items[items.length - 1];
+  q.push({ type:'dictation', label:'Tulis yang kamu dengar', prompt:last[2], answer:last[2], item:last });
+
+  return q;
+}
+
+function fillPassage(r){
+  return r.text.replace(/\[\[(\d)\]\]/g, (m, i) => r.blanks[Number(i)]);
+}
+
+function clozePassageHTML(q){
+  return q.passage.split(/(\[\[\d\]\])/).map(tok => {
+    const m = tok.match(/^\[\[(\d)\]\]$/);
+    if (!m) return esc(tok);
+    const i = Number(m[1]);
+    const v = (ses && ses.slots) ? ses.slots[i] : null;
+    let cls = 'blank' + (v ? ' filled' : ' idle');
+    if (ses && ses.revealed) cls += (v === q.blanks[i] ? ' good' : ' bad');
+    return '<button class="' + cls + '" data-slot="' + i + '"' + (ses && ses.revealed ? ' disabled' : '') + '>'
+         + (v ? esc(v) : '&middot;&middot;&middot;') + '</button>';
+  }).join('');
+}
+
+/* ============================================================
+   SESSION
+   ============================================================ */
+let ses = null;
+
+function startLesson(lesson, retryFrom){
+  const queue = retryFrom && retryFrom.length ? retryFrom : makeExercises(lesson);
+  ses = { lesson, queue, i:0, correct:0, hearts:5, missed:[], locked:false, chosen:null, typed:'', slots:null, revealed:false };
+  initQState();
+  renderLesson();
+}
+
+function initQState(){
+  const q = currentQ();
+  ses.revealed = false;
+  ses.chosen = null;
+  ses.typed = '';
+  ses.slots = (q && q.type === 'cloze') ? new Array(q.blanks.length).fill(null) : null;
+}
+
+function currentQ(){ return ses.queue[ses.i]; }
+
+/* ============================================================
+   RENDER: HOME
+   ============================================================ */
+function renderTop(){
+  $('statStreak').innerHTML = svg('flame') + '<span>' + (S.streak || 0) + '</span>';
+  $('statStreak').classList.toggle('on', (S.streak || 0) > 0);
+  $('statXp').innerHTML = svg('bolt') + '<span>' + S.xp + '</span>';
+}
+
+function renderHome(){
+  document.body.classList.remove('in-lesson');
+  renderTop();
+  const done = doneCount();
+  const pct = Math.round(done / totalLessons * 100);
+  const goal = 40;
+  const dayPct = Math.min(100, Math.round(S.dayXp / goal * 100));
+
+  let html = '';
+  html += '<div class="runway fade-in">'
+        +   '<div class="k">Target</div>'
+        +   '<div class="v">DET 100</div>'
+        +   '<div class="sub">Skor yang dipakai IISMA. Latihan baca, dengar, dikte, dan membaca interaktif.</div>'
+        +   '<div class="meter"><i style="width:' + pct + '%"></i></div>'
+        +   '<div class="cap"><span>' + done + ' dari ' + totalLessons + ' pelajaran</span><span class="num">' + pct + '%</span></div>'
+        + '</div>';
+
+  html += '<div class="tiles">'
+        +   '<div class="tile"><div class="k">Runtutan</div><div class="v num">' + (S.streak || 0) + ' <small>hari</small></div></div>'
+        +   '<div class="tile"><div class="k">XP hari ini</div><div class="v num">' + S.dayXp + ' <small>/ ' + goal + '</small></div>'
+        +     '<div class="m"><i style="width:' + dayPct + '%"></i></div></div>'
+        + '</div>';
+
+  UNITS.forEach(u => {
+    const d = u.lessons.filter(l => S.done[l.id]).length;
+    html += '<section class="unit">'
+          +   '<div class="unit-head"><h2>' + esc(u.name) + '</h2>'
+          +   '<span>' + d + '/' + u.lessons.length + '</span></div>'
+          +   '<p class="unit-note">' + esc(u.note) + '</p>';
+
+    u.lessons.forEach((l, li) => {
+      const state = S.done[l.id] ? 'done' : isCurrent(l) ? 'current' : 'locked';
+      const unlocked = isUnlocked(l);
+      const num = String(LESSONS.findIndex(x => x.id === l.id) + 1).padStart(2, '0');
+      const meta = state === 'done' ? 'Selesai · bisa diulang'
+                 : state === 'current' ? 'Lanjutkan'
+                 : 'Terkunci';
+      html += '<button class="lesson" data-state="' + state + '" data-lesson="' + l.id + '" '
+            + (unlocked ? '' : 'disabled ') + 'aria-label="' + esc(l.name + ' — ' + meta) + '">'
+            +   '<span class="idx">' + num + '</span>'
+            +   '<span class="txt"><b>' + esc(l.name) + '</b><small>' + meta + '</small></span>'
+            +   (unlocked ? '<span class="chev">' + svg(state === 'done' ? 'check' : 'chev') + '</span>'
+                           : '<span class="chev locked">' + svg('lock') + '</span>')
+            + '</button>';
+    });
+    html += '</section>';
+  });
+
+  const doneLessons = LESSONS.filter(l => S.done[l.id]);
+  html += '<section class="settings">'
+        +   '<details>'
+        +     '<summary>' + svg('sliders') + 'Pengaturan</summary>'
+        +     '<div class="body">'
+        +       '<div class="row"><label for="rate">Kecepatan suara</label>'
+        +         '<select id="rate">'
+        +           '<option value="0.7"' + (S.rate === 0.7 ? ' selected' : '') + '>Pelan</option>'
+        +           '<option value="0.9"' + (S.rate === 0.9 ? ' selected' : '') + '>Normal</option>'
+        +           '<option value="1"' + (S.rate === 1 ? ' selected' : '') + '>Cepat</option>'
+        +         '</select></div>'
+        +       '<div class="row"><span>Latihan campur' + (doneLessons.length ? '' : ' (terkunci)') + '</span>'
+        +         '<button class="ghost" id="btnMix"' + (doneLessons.length ? '' : ' disabled') + '>Mulai</button></div>'
+        +       '<div class="row"><span>Hapus semua progres</span>'
+        +         '<button class="ghost" id="btnReset">Hapus</button></div>'
+        +       '<p class="hint">Progres disimpan di perangkat ini saja. Suara memakai pembaca bawaan browser — '
+        +         (ttsOK ? 'tersedia.' : 'tidak tersedia di browser ini, jadi soal dengar dilewati.')
+        +       '</p>'
+        +     '</div>'
+        +   '</details>'
+        + '</section>';
+
+  $('screen').innerHTML = html;
+
+  $('screen').querySelectorAll('[data-lesson]').forEach(b => {
+    b.onclick = () => {
+      const l = LESSONS.find(x => x.id === b.dataset.lesson);
+      if (l && isUnlocked(l)) startLesson(l);
+    };
+  });
+
+  const sel = $('rate');
+  if (sel) sel.onchange = () => { S.rate = parseFloat(sel.value); save(); };
+
+  const mix = $('btnMix');
+  if (mix) mix.onclick = () => startMix(doneLessons);
+
+  const rst = $('btnReset');
+  if (rst) rst.onclick = () => {
+    if (confirm('Hapus semua progres, XP, dan runtutan?')){
+      S = Object.assign({}, DEFAULT, { rate:S.rate });
+      save(); syncDay(); renderHome();
+    }
+  };
+}
+
+function startMix(doneLessons){
+  const pool = doneLessons.flatMap(l => l.items);
+  if (!pool.length) return;
+  const sample = shuffle(pool).slice(0, 10);
+  const fake = { id:'mix', name:'Latihan campur', items: sample, focus:'mixed' };
+  startLesson(fake);
+}
+
+/* ============================================================
+   RENDER: LESSON
+   ============================================================ */
+function renderLesson(){
+  document.body.classList.add('in-lesson');
+  const q = currentQ();
+  const pct = Math.round(ses.i / ses.queue.length * 100);
+
+  let body = '';
+
+  if (q.type === 'mc' || q.type === 'listen' || q.type === 'gap' || q.type === 'comp'){
+    body += '<div class="qkind">' + (q.type === 'listen' ? svg('speak') : q.type === 'gap' ? svg('key') : '') + '<span>' + q.label + '</span></div>';
+    if (q.passage) body += '<div class="passage">' + esc(q.passage) + '</div>';
+    if (q.type === 'gap') body += '<h1 class="qtext">' + esc(q.prompt) + '</h1>';
+    else if (q.type === 'listen'){
+      body += '<h1 class="qtext">Dengarkan, lalu pilih artinya.</h1>';
+      body += '<div class="playrow"><button class="play" id="btnPlay">' + svg('speak') + 'Dengar kata</button>'
+            + '<span class="playnote">' + (ttsOK ? 'tekan untuk memutar ulang' : 'suara tidak tersedia — tebak dari pilihan') + '</span></div>';
+    } else {
+      body += '<h1 class="qtext' + (q.en ? '' : ' en') + '">' + esc(q.prompt) + '</h1>';
+    }
+    body += '<p class="qsub">' + esc(q.sub || '') + '</p>';
+
+    const chosen = ses.chosen;
+    body += '<div class="opts" role="group" aria-label="Pilihan jawaban">' + q.options.map((o, i) => {
+      let cls = 'opt';
+      if (ses.revealed){
+        if (o === q.answer) cls += ' good';
+        else if (o === chosen) cls += ' bad';
+      } else if (o === chosen) cls += ' sel';
+      return '<button class="' + cls + '" data-opt="' + esc(o) + '"' + (ses.revealed ? ' disabled' : '') + '>'
+           + '<span class="k">' + (i+1) + '</span><span>' + esc(o) + '</span></button>';
+    }).join('') + '</div>';
+  }
+
+  if (q.type === 'type'){
+    body += '<div class="qkind">' + svg('key') + '<span>' + q.label + '</span></div>';
+    body += '<h1 class="qtext">' + esc(q.prompt) + '</h1>';
+    body += '<p class="qsub">Tulis satu kata dalam bahasa Inggris.</p>';
+    body += '<div class="answerbox"><input id="typed" type="text" inputmode="text" autocomplete="off" '
+         +  'autocorrect="off" autocapitalize="off" spellcheck="false" '
+         +  'aria-label="Jawabanmu" placeholder="ketik jawaban…" value="' + esc(ses.typed) + '"'
+         +  (ses.revealed ? ' disabled' : '') + '></div>';
+  }
+
+  if (q.type === 'dictation'){
+    body += '<div class="qkind">' + svg('speak') + '<span>' + q.label + '</span></div>';
+    body += '<h1 class="qtext">Dengar kalimatnya, lalu tulis persis.</h1>';
+    body += '<p class="qsub">Boleh klik Dengar lebih dari sekali. Ejaan dinilai.</p>';
+    body += '<div class="playrow"><button class="play" id="btnPlay">' + svg('speak') + 'Dengar kalimat</button>'
+         +  '<span class="playnote">' + (ttsOK ? '' : 'suara tidak tersedia — lewati soal ini') + '</span></div>';
+    body += '<div class="answerbox"><input id="typed" type="text" inputmode="text" autocomplete="off" '
+         +  'autocorrect="off" autocapitalize="off" spellcheck="false" '
+         +  'aria-label="Kalimat yang kamu dengar" placeholder="ketik kalimat…" value="' + esc(ses.typed) + '"'
+         +  (ses.revealed ? ' disabled' : '') + '></div>';
+    if (ses.revealed) body += '<p class="qsub" style="margin-top:14px">Jawaban: <b>' + esc(q.answer) + '</b></p>';
+  }
+
+  if (q.type === 'readselect'){
+    body += '<div class="qkind">' + svg('key') + '<span>' + q.label + '</span></div>';
+    body += '<h1 class="qtext">' + esc(q.prompt) + '</h1>';
+    body += '<p class="qsub">Pilih semua yang benar. Salah pilih tetap dihitung salah.</p>';
+    body += '<div class="grid9">' + q.words.map(w => {
+      let cls = 'word';
+      const on = (ses.chosen || []).indexOf(w.w) >= 0;
+      if (ses.revealed){
+        if (w.real) cls += ' good';
+        else if (on) cls += ' bad';
+      } else if (on) cls += ' sel';
+      return '<button class="' + cls + '" data-word="' + esc(w.w) + '"' + (ses.revealed ? ' disabled' : '') + '>'
+           + esc(w.w) + '</button>';
+    }).join('') + '</div>';
+  }
+
+  if (q.type === 'cloze'){
+    body += '<div class="qkind">' + svg('key') + '<span>' + q.label + '</span></div>';
+    body += '<h1 class="qtext">Lengkapi bacaan ini.</h1>';
+    body += '<p class="qsub">Ketuk kata di bawah untuk mengisi rumpang. Ketuk rumpang untuk mengembalikannya.</p>';
+    body += '<div class="passage" id="passage">' + clozePassageHTML(q) + '</div>';
+    body += '<div class="bank" id="bank">' + q.options.map(w => {
+      const used = (ses.slots || []).indexOf(w) >= 0;
+      return '<button class="word' + (used ? ' used' : '') + '" data-bank="' + esc(w) + '"'
+           + (ses.revealed || used ? ' disabled' : '') + '>' + esc(w) + '</button>';
+    }).join('') + '</div>';
+  }
+
+  const canCheck = q.type === 'readselect' ? (ses.chosen && ses.chosen.length > 0)
+                 : q.type === 'cloze' ? (ses.slots && ses.slots.filter(v => v).length === q.blanks.length)
+                 : q.type === 'type' || q.type === 'dictation' ? ses.typed.trim().length > 1
+                 : !!ses.chosen;
+
+  const label = ses.revealed ? (ses.i === ses.queue.length - 1 ? 'Lihat hasil' : 'Lanjut') : 'Periksa';
+  const need = q.type === 'readselect' ? 'Pilih minimal satu kata'
+             : q.type === 'cloze' ? 'Isi semua rumpang dulu'
+             : (q.type === 'type' || q.type === 'dictation') ? 'Ketik jawabanmu dulu'
+             : 'Pilih satu jawaban';
+
+  // Petunjuk menempel pada kontrol yang harus diisi, bukan pada tombol.
+  if (!ses.revealed && !canCheck) body += '<p class="need">' + need + '</p>';
+
+  let fb = '';
+  if (ses.revealed){
+    const ok = ses.lastOK;
+    fb = '<div class="fb show ' + (ok ? 'ok' : 'no') + '"><div class="inner">'
+       + '<div class="t">' + (ok ? 'Benar' : 'Belum tepat') + '</div>'
+       + '<div class="a">Jawaban: <b>' + esc(ses.lastAnswer) + '</b></div>'
+       + '</div></div>';
+  }
+
+  $('screen').innerHTML =
+      '<div class="lessonbar">'
+    +   '<button class="x" id="btnQuit" aria-label="Keluar dari pelajaran">' + svg('x') + '</button>'
+    +   '<div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>'
+    +   '<div class="hearts" aria-label="Nyawa ' + ses.hearts + ' dari 5">' + svg('heart') + '<span class="num">' + ses.hearts + '</span></div>'
+    + '</div>'
+    + '<div class="qwrap fade-in" id="qwrap">' + body + '</div>'
+    + '<div class="footbar">' + fb
+    +   '<button class="btn" id="btnMain"' + (canCheck ? '' : ' disabled') + '>' + label + '</button>'
+    + '</div>';
+
+  wireLesson(q);
+}
+
+function hideNeed(){ const n = document.querySelector('.need'); if (n) n.style.display = 'none'; }
+
+function bindSlots(q){
+  $('screen').querySelectorAll('[data-slot]').forEach(b => b.onclick = () => {
+    if (ses.revealed) return;
+    ses.slots[Number(b.dataset.slot)] = null;
+    paintCloze(q);
+  });
+}
+
+function paintCloze(q){
+  const p = $('passage');
+  if (!p) return;
+  p.innerHTML = clozePassageHTML(q);
+  const bank = $('bank');
+  if (bank){
+    bank.querySelectorAll('[data-bank]').forEach(b => {
+      const used = ses.slots.indexOf(b.dataset.bank) >= 0;
+      b.classList.toggle('used', used);
+      b.disabled = used;
+    });
+  }
+  bindSlots(q);
+  const full = ses.slots.filter(v => v).length === q.blanks.length;
+  if ($('btnMain')) $('btnMain').disabled = !full;
+  if (full) hideNeed();
+}
+
+function wireLesson(q){
+  const play = $('btnPlay');
+  if (play) play.onclick = () => {
+    speak(q.type === 'dictation' ? q.answer : q.prompt);
+    if (!ttsOK) $('qwrap').querySelector('.playnote').textContent = 'Browser ini tidak punya suara.';
+  };
+  if ((q.type === 'listen' || q.type === 'dictation') && !ses.revealed && ttsOK){
+    setTimeout(() => speak(q.type === 'dictation' ? q.answer : q.prompt), 120);
+  }
+
+  const opts = $('screen').querySelectorAll('[data-opt]');
+  opts.forEach(b => b.onclick = () => {
+    if (ses.revealed) return;
+    ses.chosen = b.dataset.opt;
+    opts.forEach(x => x.classList.toggle('sel', x === b));
+    $('btnMain').disabled = false;
+    hideNeed();
+  });
+
+  const words = $('screen').querySelectorAll('[data-word]');
+  words.forEach(b => b.onclick = () => {
+    if (ses.revealed) return;
+    const w = b.dataset.word;
+    ses.chosen = ses.chosen || [];
+    const at = ses.chosen.indexOf(w);
+    if (at >= 0) ses.chosen.splice(at, 1); else ses.chosen.push(w);
+    b.classList.toggle('sel', at < 0);
+    $('btnMain').disabled = ses.chosen.length === 0;
+    if (ses.chosen.length) hideNeed();
+  });
+
+  if (q.type === 'cloze'){
+    bindSlots(q);
+    $('screen').querySelectorAll('[data-bank]').forEach(b => b.onclick = () => {
+      if (ses.revealed) return;
+      const w = b.dataset.bank;
+      if (ses.slots.indexOf(w) >= 0) return;
+      const at = ses.slots.indexOf(null);
+      if (at < 0) return;
+      ses.slots[at] = w;
+      paintCloze(q);
+    });
+  }
+
+  const input = $('typed');
+  if (input){
+    input.oninput = () => {
+      ses.typed = input.value;
+      $('btnMain').disabled = input.value.trim().length < 2;
+      if (!$('btnMain').disabled) hideNeed();
+    };
+    if (!ses.revealed) input.focus({ preventScroll:true });
+  }
+
+  $('btnQuit').onclick = () => {
+    if (ses.i === 0 || confirm('Keluar dari pelajaran ini? Progres sesi ini hilang.')) renderHome();
+  };
+
+  $('btnMain').onclick = () => { ses.revealed ? advance() : check(); };
+}
+
+/* ============================================================
+   CHECK / ADVANCE
+   ============================================================ */
+function check(){
+  const q = currentQ();
+  let ok = false, shown = '';
+
+  if (q.type === 'readselect'){
+    const picked = (ses.chosen || []).slice().sort().join('|');
+    ok = picked === q.answer;
+    shown = q.words.filter(w => w.real).map(w => w.w).join(', ');
+  } else if (q.type === 'cloze'){
+    ok = (ses.slots || []).join('|') === q.answer;
+    shown = q.blanks.join(' / ');
+  } else if (q.type === 'type' || q.type === 'dictation'){
+    ok = closeEnough(ses.typed, q.answer);
+    shown = q.answer;
+  } else {
+    ok = ses.chosen === q.answer;
+    shown = q.answer;
+  }
+
+  ses.revealed = true;
+  ses.lastOK = ok;
+  ses.lastAnswer = shown;
+
+  if (ok){
+    ses.correct++;
+    ses.xpGain = (ses.xpGain || 0) + 10;
+  } else {
+    ses.hearts = Math.max(0, ses.hearts - 1);
+    ses.missed.push(q);
+  }
+  renderLesson();
+}
+
+function advance(){
+  if (ses.hearts <= 0) return finish(false);
+  if (ses.i >= ses.queue.length - 1) return finish(true);
+  ses.i++;
+  initQState();
+  renderLesson();
+}
+
+function finish(completed){
+  const answered = Math.min(ses.queue.length, ses.i + 1);
+  ses.answered = answered;
+  const acc = Math.round(ses.correct / answered * 100);
+  const passed = completed && acc >= 60;
+  const perfect = completed && acc === 100;
+  const xp = passed ? (ses.xpGain || 0) + 10 + (perfect ? 20 : 0) : 0;
+
+  if (passed){
+    const firstTime = !S.done[ses.lesson.id];
+    S.done[ses.lesson.id] = true;
+    if (firstTime || xp > 0){
+      S.xp += xp;
+      S.dayXp += xp;
+    }
+    const t = todayKey();
+    if (S.last !== t){
+      const y = new Date(); y.setDate(y.getDate() - 1);
+      const yk = y.getFullYear() + '-' + String(y.getMonth()+1).padStart(2,'0') + '-' + String(y.getDate()).padStart(2,'0');
+      S.streak = (S.last === yk) ? (S.streak || 0) + 1 : 1;
+      S.last = t;
+    }
+    save();
+  }
+
+  renderResult({ acc, xp, passed, perfect, completed });
+}
+
+/* ============================================================
+   RENDER: RESULT
+   ============================================================ */
+function renderResult(r){
+  document.body.classList.remove('in-lesson');
+  renderTop();
+  const total = ses.answered || ses.queue.length;
+  const title = !r.completed ? 'Nyawa habis'
+              : r.perfect ? 'Tanpa salah'
+              : r.passed ? 'Selesai'
+              : 'Belum lolos';
+  const sub = !r.completed
+      ? 'Lima kesalahan dalam satu sesi. Ulangi pelajarannya — soalnya akan diacak lagi.'
+      : r.perfect ? 'Semua ' + total + ' soal benar. Materi ini sudah masuk.'
+      : r.passed ? ses.correct + ' dari ' + total + ' benar. Pelajaran berikutnya terbuka.'
+      : ses.correct + ' dari ' + total + ' benar. Butuh 60% untuk membuka pelajaran berikutnya.';
+
+  const missed = ses.missed.slice(0, 6);
+  const idx = LESSONS.findIndex(l => l.id === ses.lesson.id);
+  const next = (r.passed && idx >= 0 && LESSONS[idx + 1]) ? LESSONS[idx + 1] : null;
+
+  $('screen').innerHTML =
+      '<div class="result fade-in">'
+    +   '<div class="rkicker">' + (r.passed ? 'Pelajaran selesai' : 'Sesi berhenti') + '</div>'
+    +   '<h2>' + title + '</h2>'
+    +   '<div class="bignum num">' + r.acc + '<small>%</small></div>'
+    +   '<div class="rmeta"><span><b class="num">' + r.xp + '</b> XP</span>'
+    +     '<span><b class="num">' + ses.correct + '/' + total + '</b> benar</span></div>'
+    +   '<p class="qsub" style="margin-top:18px">' + sub + '</p>'
+    +   (missed.length ? '<ul class="rlist">' + missed.map(q => {
+          const term = q.item ? q.item[0] + ' — ' + q.item[1] : q.answer;
+          return '<li><span class="w">' + esc(term) + '</span><span class="a">' + esc(q.label) + '</span></li>';
+        }).join('') + '</ul>' : '')
+    +   '<div class="ractions">'
+    +     (next ? '<button class="btn" id="btnNext">Lanjut: ' + esc(next.name) + '</button>' : '')
+    +     '<button class="btn' + (next ? ' quiet' : '') + '" id="btnAgain">' + (r.passed ? 'Ulangi pelajaran' : 'Coba lagi') + '</button>'
+    +     '<button class="btn quiet" id="btnHome">Kembali ke daftar</button>'
+    +   '</div>'
+    + '</div>';
+
+  if (next) $('btnNext').onclick = () => startLesson(next);
+  $('btnAgain').onclick = () => startLesson(ses.lesson);
+  $('btnHome').onclick = () => renderHome();
+}
+
+/* ============================================================
+   KEYBOARD
+   ============================================================ */
+document.addEventListener('keydown', (e) => {
+  if (!ses || !$('btnMain')) return;
+  if (e.key === 'Enter'){
+    const b = $('btnMain');
+    if (!b.disabled){ e.preventDefault(); b.click(); }
+  }
+  if (!ses.revealed && /^[1-4]$/.test(e.key)){
+    const b = $('screen').querySelectorAll('[data-opt]')[Number(e.key) - 1];
+    if (b) b.click();
+  }
+});
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+renderHome();
+</script>
+</body>
+</html>
